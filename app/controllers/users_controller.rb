@@ -5,14 +5,17 @@ class UsersController < ApplicationController
   
   def index
     @users = User.paginate(page: params[:page])
+    
   end
   
   def show
     @user = User.find(params[:id])
+    #debugger
   end
  
   def new
     @user = User.new
+    
   end
   
   def create
@@ -22,6 +25,7 @@ class UsersController < ApplicationController
       flash[:info] = "Please check your email to activate your account."
       redirect_to root_url
     else
+      
       render 'new', status: :unprocessable_entity
     end
   end
@@ -55,7 +59,7 @@ class UsersController < ApplicationController
         unless logged_in?
           store_location
           flash[:danger] = "Please log in."
-          redirect_to login_url, status: :see_other
+          redirect_to login_url, status: :see_other 
         end
     end
     
