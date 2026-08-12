@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_09_27_133500) do
+ActiveRecord::Schema[7.0].define(version: 2025_10_01_140748) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -69,13 +69,28 @@ ActiveRecord::Schema[7.0].define(version: 2025_09_27_133500) do
     t.index ["user_id"], name: "index_reviews_on_user_id"
   end
 
-  create_table "shops", force: :cascade do |t|
-    t.string "name"
-    t.string "address"
-    t.text "description"
-    t.boolean "egg_free"
+  create_table "shop_owners", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email", null: false
+    t.string "password_digest"
+    t.integer "shop_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_shop_owners_on_email", unique: true
+    t.index ["shop_id"], name: "index_shop_owners_on_shop_id"
+  end
+
+  create_table "shops", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "address", null: false
+    t.text "description"
+    t.boolean "egg_free", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "verified", default: false, null: false
+    t.string "owner_code"
+    t.index ["name", "address"], name: "index_shops_on_name_and_address", unique: true
+    t.index ["owner_code"], name: "index_shops_on_owner_code", unique: true
   end
 
   create_table "users", force: :cascade do |t|
@@ -99,4 +114,5 @@ ActiveRecord::Schema[7.0].define(version: 2025_09_27_133500) do
   add_foreign_key "microposts", "users"
   add_foreign_key "reviews", "shops"
   add_foreign_key "reviews", "users"
+  add_foreign_key "shop_owners", "shops"
 end
